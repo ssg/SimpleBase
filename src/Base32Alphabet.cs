@@ -34,6 +34,10 @@ public class Base32Alphabet(string alphabet) : CodingAlphabet(32, alphabet, case
     static readonly Lazy<Base32Alphabet> bech32Alphabet = new
         (() => new Base32Alphabet("qpzry9x8gf2tvdw0s3jn54khce6mua7l"));
 
+    // used by Nano (XNO) account addresses
+    static readonly Lazy<Base32Alphabet> nanoAlphabet = new
+        (() => new Base32Alphabet("13456789abcdefghijkmnopqrstuwxyz"));
+
     // this is the same as RFC4648 but with lowercase letters
     static readonly Lazy<Base32Alphabet> fileCoinAlphabet = new
         (() => new Base32Alphabet("abcdefghijklmnopqrstuvwxyz234567"));
@@ -116,6 +120,11 @@ public class Base32Alphabet(string alphabet) : CodingAlphabet(32, alphabet, case
     /// Gets Bech32 alphabet.
     /// </summary>
     public static Base32Alphabet Bech32 => bech32Alphabet.Value;
+
+    /// <summary>
+    /// Gets Nano (XNO) alphabet.
+    /// </summary>
+    public static Base32Alphabet Nano => nanoAlphabet.Value;
 
     /// <summary>
     /// Gets the padding character used in encoding.
