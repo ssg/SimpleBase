@@ -8,7 +8,7 @@ namespace SimpleBaseTest.Base32Test;
 [TestFixture]
 class NanoTest
 {
-    // test data was generated with a reference implementation using the
+    // test data comes from a reference implementation using the
     // Nano alphabet "13456789abcdefghijkmnopqrstuwxyz"
     static readonly string[][] testData =
     [
