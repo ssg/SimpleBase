@@ -29,6 +29,7 @@ public sealed class Base32 : IBaseCoder, IBaseStreamCoder, INonAllocatingBaseCod
     static readonly Lazy<Base32> geohash = new(() => new Base32(Base32Alphabet.Geohash));
     static readonly Lazy<Base32> bech32 = new(() => new Base32(Base32Alphabet.Bech32));
     static readonly Lazy<Base32> filecoin = new(() => new Base32(Base32Alphabet.FileCoin));
+    static readonly Lazy<Base32> nano = new(() => new Base32(Base32Alphabet.Nano));
 
     /// <summary>
     /// Initializes a new instance of the <see cref="Base32"/> class with a
@@ -102,6 +103,11 @@ public sealed class Base32 : IBaseCoder, IBaseStreamCoder, INonAllocatingBaseCod
     /// Gets FileCoin variant of Base32 coder Also known as RFC 4648 lowercase.
     /// </summary>
     public static Base32 FileCoin => filecoin.Value;
+
+    /// <summary>
+    /// Gets Nano (XNO) variant of Base32 coder, the alphabet used in Nano account addresses.
+    /// </summary>
+    public static Base32 Nano => nano.Value;
 
     /// <summary>
     /// Gets the encoding alphabet.
